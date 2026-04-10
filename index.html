@@ -24,7 +24,7 @@
     }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100dvh; -webkit-font-smoothing: antialiased; }
     input, button { font-family: inherit; cursor: pointer; }
-    input[type="date"], input[type="time"], input[type="email"], input[type="password"] {
+    input[type="date"], input[type="time"] {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: var(--radius-sm); background: var(--surface);
       color: var(--text); font-size: 15px; outline: none; cursor: text;
@@ -56,77 +56,46 @@
 </head>
 <body>
 
-<!-- ログイン画面 -->
-<div id="login-screen">
-  <div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:1rem">
-    <div class="card" style="padding:2rem;width:100%;max-width:360px">
-      <div style="font-size:22px;font-weight:600;margin-bottom:6px">勤怠管理</div>
-      <div id="login-sub" style="font-size:13px;color:var(--text3);margin-bottom:1.75rem">アカウントにログイン</div>
-      <div id="login-error" class="error-box hidden"></div>
-      <div class="form-row">
-        <label class="form-label">メールアドレス</label>
-        <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" />
-      </div>
-      <div class="form-row">
-        <label class="form-label">パスワード</label>
-        <input type="password" id="login-password" placeholder="6文字以上" />
-      </div>
-      <button id="login-btn" class="btn" style="width:100%;padding:11px;background:var(--text);color:var(--surface);font-size:15px;margin-top:8px">ログイン</button>
-      <div style="margin-top:1.25rem;text-align:center;font-size:13px;color:var(--text3)">
-        アカウントをお持ちでない方は
-        <button id="toggle-mode" style="color:var(--blue);background:none;border:none;font-size:13px;text-decoration:underline">新規登録</button>
+<div id="app">
+  <!-- Header -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+    <div style="font-size:20px;font-weight:600">勤怠管理</div>
+  </div>
+
+  <!-- 時計 -->
+  <div class="card" style="padding:1.25rem 1.5rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+    <div>
+      <div id="clock" style="font-size:36px;font-weight:600;letter-spacing:-0.04em;font-variant-numeric:tabular-nums">00:00:00</div>
+      <div id="date-label" style="font-size:13px;color:var(--text3);margin-top:2px"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+      <span id="working-badge" class="badge hidden">勤務中</span>
+      <div style="display:flex;gap:8px">
+        <button id="btn-start" class="btn btn-green" style="font-size:15px;padding:10px 22px">開始</button>
+        <button id="btn-end" class="btn btn-red" style="font-size:15px;padding:10px 22px" disabled>終了</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- メインアプリ -->
-<div id="main-screen" class="hidden">
-  <div id="app">
-    <!-- Header -->
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
-      <div style="font-size:20px;font-weight:600">勤怠管理</div>
-      <div style="display:flex;align-items:center;gap:10px">
-        <span id="user-email" style="font-size:12px;color:var(--text3)"></span>
-        <button id="logout-btn" class="btn btn-ghost" style="padding:5px 10px;font-size:12px">ログアウト</button>
-      </div>
+  <!-- 月ナビ -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <button id="prev-month" class="btn btn-ghost" style="width:30px;height:30px;padding:0;font-size:16px">‹</button>
+      <div id="month-label" style="font-size:15px;font-weight:600;min-width:90px;text-align:center"></div>
+      <button id="next-month" class="btn btn-ghost" style="width:30px;height:30px;padding:0;font-size:16px">›</button>
     </div>
-
-    <!-- 時計 -->
-    <div class="card" style="padding:1.25rem 1.5rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
-      <div>
-        <div id="clock" style="font-size:36px;font-weight:600;letter-spacing:-0.04em;font-variant-numeric:tabular-nums">00:00:00</div>
-        <div id="date-label" style="font-size:13px;color:var(--text3);margin-top:2px"></div>
-      </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-        <span id="working-badge" class="badge hidden">勤務中</span>
-        <div style="display:flex;gap:8px">
-          <button id="btn-start" class="btn btn-green" style="font-size:15px;padding:10px 22px">開始</button>
-          <button id="btn-end" class="btn btn-red" style="font-size:15px;padding:10px 22px" disabled>終了</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 月ナビ -->
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-      <div style="display:flex;align-items:center;gap:8px">
-        <button id="prev-month" class="btn btn-ghost" style="width:30px;height:30px;padding:0;font-size:16px">‹</button>
-        <div id="month-label" style="font-size:15px;font-weight:600;min-width:90px;text-align:center"></div>
-        <button id="next-month" class="btn btn-ghost" style="width:30px;height:30px;padding:0;font-size:16px">›</button>
-      </div>
-      <button id="add-btn" class="btn btn-ghost" style="padding:6px 14px;font-size:13px">+ 追加</button>
-    </div>
-
-    <!-- 集計 -->
-    <div class="summary-grid">
-      <div class="metric"><div class="metric-label">出勤日数</div><div class="metric-val" id="m-days">0日</div></div>
-      <div class="metric"><div class="metric-label">総勤務時間</div><div class="metric-val" id="m-total">0h00m</div></div>
-      <div class="metric"><div class="metric-label">平均勤務</div><div class="metric-val" id="m-avg">0h00m</div></div>
-    </div>
-
-    <!-- 記録一覧 -->
-    <div id="rec-list" class="rec-list"></div>
+    <button id="add-btn" class="btn btn-ghost" style="padding:6px 14px;font-size:13px">+ 追加</button>
   </div>
+
+  <!-- 集計 -->
+  <div class="summary-grid">
+    <div class="metric"><div class="metric-label">出勤日数</div><div class="metric-val" id="m-days">0日</div></div>
+    <div class="metric"><div class="metric-label">総勤務時間</div><div class="metric-val" id="m-total">0h00m</div></div>
+    <div class="metric"><div class="metric-label">平均勤務</div><div class="metric-val" id="m-avg">0h00m</div></div>
+  </div>
+
+  <!-- 記録一覧 -->
+  <div id="rec-list" class="rec-list"></div>
 </div>
 
 <!-- 追加・編集モーダル -->
@@ -144,25 +113,7 @@
   </div>
 </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-// ===============================
-//  Firebase 設定
-// ===============================
-const app = initializeApp({
-  apiKey: "AIzaSyCRhOIrKQpMNIJl5X9ftWU61NqKWUY6krU",
-  authDomain: "kintai-app-3c35a.firebaseapp.com",
-  projectId: "kintai-app-3c35a",
-  storageBucket: "kintai-app-3c35a.firebasestorage.app",
-  messagingSenderId: "694329813553",
-  appId: "1:694329813553:web:2cae99f9ae3b44b261c310"
-});
-const auth = getAuth(app);
-const db = getFirestore(app);
-
+<script>
 // ===============================
 //  ユーティリティ
 // ===============================
@@ -176,17 +127,30 @@ const minsBetween = (s, e) => {
 };
 const WEEKDAYS = ['日','月','火','水','木','金','土'];
 const $ = (id) => document.getElementById(id);
+const genId = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+
+// ===============================
+//  ストレージ
+// ===============================
+const STORAGE_KEY = 'kintai_records';
+
+function loadRecords() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+}
+
+function saveRecords(recs) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(recs));
+}
 
 // ===============================
 //  状態
 // ===============================
-let records = [];
+let records = loadRecords();
 let working = false;
 let workStart = null;
 let viewYear = new Date().getFullYear();
 let viewMonth = new Date().getMonth();
 let editId = null;
-let unsubRecords = null;
 
 // ===============================
 //  時計
@@ -196,77 +160,6 @@ setInterval(() => {
   $('clock').textContent = `${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;
   $('date-label').textContent = `${n.getFullYear()}年${n.getMonth()+1}月${n.getDate()}日（${WEEKDAYS[n.getDay()]}）`;
 }, 1000);
-
-// ===============================
-//  認証
-// ===============================
-let loginMode = 'login';
-
-$('toggle-mode').addEventListener('click', () => {
-  loginMode = loginMode === 'login' ? 'signup' : 'login';
-  $('login-sub').textContent = loginMode === 'login' ? 'アカウントにログイン' : '新規アカウントを作成';
-  $('login-btn').textContent = loginMode === 'login' ? 'ログイン' : 'アカウント作成';
-  $('toggle-mode').textContent = loginMode === 'login' ? '新規登録' : 'ログイン';
-  $('toggle-mode').previousSibling.textContent = loginMode === 'login' ? 'アカウントをお持ちでない方は ' : 'すでにアカウントをお持ちの方は ';
-  $('login-error').classList.add('hidden');
-});
-
-const AUTH_ERRORS = {
-  'auth/invalid-email': 'メールアドレスの形式が正しくありません',
-  'auth/user-not-found': 'メールアドレスまたはパスワードが間違っています',
-  'auth/wrong-password': 'メールアドレスまたはパスワードが間違っています',
-  'auth/email-already-in-use': 'このメールアドレスは既に使用されています',
-  'auth/weak-password': 'パスワードは6文字以上にしてください',
-  'auth/invalid-credential': 'メールアドレスまたはパスワードが間違っています',
-};
-
-$('login-btn').addEventListener('click', async () => {
-  const email = $('login-email').value.trim();
-  const password = $('login-password').value;
-  $('login-error').classList.add('hidden');
-  $('login-btn').disabled = true;
-  $('login-btn').textContent = '処理中...';
-  try {
-    if (loginMode === 'login') {
-      await signInWithEmailAndPassword(auth, email, password);
-    } else {
-      await createUserWithEmailAndPassword(auth, email, password);
-    }
-  } catch (e) {
-    $('login-error').textContent = AUTH_ERRORS[e.code] ?? 'エラーが発生しました';
-    $('login-error').classList.remove('hidden');
-  } finally {
-    $('login-btn').disabled = false;
-    $('login-btn').textContent = loginMode === 'login' ? 'ログイン' : 'アカウント作成';
-  }
-});
-
-$('logout-btn').addEventListener('click', () => signOut(auth));
-
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    $('login-screen').classList.add('hidden');
-    $('main-screen').classList.remove('hidden');
-    $('user-email').textContent = user.email;
-    startListening(user.uid);
-  } else {
-    $('login-screen').classList.remove('hidden');
-    $('main-screen').classList.add('hidden');
-    if (unsubRecords) { unsubRecords(); unsubRecords = null; }
-    records = [];
-  }
-});
-
-// ===============================
-//  Firestore リアルタイム同期
-// ===============================
-function startListening(uid) {
-  const q = query(collection(db, 'users', uid, 'records'), orderBy('date', 'asc'));
-  unsubRecords = onSnapshot(q, (snap) => {
-    records = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-    renderList();
-  });
-}
 
 // ===============================
 //  打刻
@@ -279,16 +172,16 @@ $('btn-start').addEventListener('click', () => {
   $('working-badge').classList.remove('hidden');
 });
 
-$('btn-end').addEventListener('click', async () => {
+$('btn-end').addEventListener('click', () => {
   if (!workStart) return;
   const end = new Date();
-  const uid = auth.currentUser.uid;
-  await addDoc(collection(db, 'users', uid, 'records'), {
+  records.push({
+    id: genId(),
     date: workStart.toISOString().slice(0, 10),
     start: fmtTime(workStart),
     end: fmtTime(end),
-    createdAt: serverTimestamp(),
   });
+  saveRecords(records);
   viewYear = workStart.getFullYear();
   viewMonth = workStart.getMonth();
   workStart = null;
@@ -328,21 +221,25 @@ function openModal(record = null) {
 
 function closeModal() { $('modal').classList.add('hidden'); }
 
-$('modal-save').addEventListener('click', async () => {
+$('modal-save').addEventListener('click', () => {
   const date = $('f-date').value;
   const start = $('f-start').value;
   const end = $('f-end').value;
   if (!date || !start || !end) { showModalError('すべての項目を入力してください'); return; }
   if (minsBetween(start, end) <= 0) { showModalError('終了時刻は開始時刻より後にしてください'); return; }
-  const uid = auth.currentUser.uid;
+
   if (editId) {
-    await updateDoc(doc(db, 'users', uid, 'records', editId), { date, start, end });
+    const idx = records.findIndex((r) => r.id === editId);
+    if (idx !== -1) records[idx] = { ...records[idx], date, start, end };
   } else {
-    await addDoc(collection(db, 'users', uid, 'records'), { date, start, end, createdAt: serverTimestamp() });
+    records.push({ id: genId(), date, start, end });
   }
+  saveRecords(records);
+
   const d = new Date(date + 'T00:00:00');
   viewYear = d.getFullYear(); viewMonth = d.getMonth();
   closeModal();
+  renderList();
 });
 
 function showModalError(msg) {
@@ -399,10 +296,15 @@ window.openEdit = (id) => {
   if (r) openModal(r);
 };
 
-window.deleteRec = async (id) => {
+window.deleteRec = (id) => {
   if (!confirm('この記録を削除しますか？')) return;
-  await deleteDoc(doc(db, 'users', auth.currentUser.uid, 'records', id));
+  records = records.filter((r) => r.id !== id);
+  saveRecords(records);
+  renderList();
 };
+
+// 初期描画
+renderList();
 </script>
 </body>
 </html>
